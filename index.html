@@ -8,58 +8,66 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Arial, sans-serif; background: linear-gradient(to bottom, #000, #1a1a1a); color: #fff; min-height: 100vh; }
         
+        /* Navigation */
         .navbar { background: #000; border-bottom: 2px solid #ff6600; padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
         .logo { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; font-weight: bold; }
-        .logo-icon { width: 40px; height: 40px; background: #ff6600; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .logo-icon { width: 40px; height: 40px; background: #ff6600; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .logo span { color: #ff6600; }
         .nav-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
-        .nav-links button, .btn { background: none; border: none; color: #fff; cursor: pointer; font-size: 1rem; padding: 0.5rem 1rem; transition: .3s; }
+        .nav-links button { background: none; border: none; color: #fff; cursor: pointer; font-size: 1rem; padding: 0.5rem 1rem; }
         .nav-links button:hover { color: #ff6600; }
-        .btn-primary { background: #ff6600; padding: 0.7rem 1.5rem; border-radius: 5px; font-weight: bold; }
+        .btn-primary { background: #ff6600; padding: 0.7rem 1.5rem; border-radius: 5px; font-weight: bold; border: none; color: #fff; cursor: pointer; }
         .btn-primary:hover { background: #ff8533; }
         
+        /* Layout */
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
         .page { display: none; }
         .page.active { display: block; }
         .hidden { display: none; }
         
+        /* Reusable Components */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
         .card { background: #2a2a2a; padding: 2rem; border-radius: 10px; border: 2px solid #ff6600; }
         .icon { width: 60px; height: 60px; background: #ff6600; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 1rem; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 2rem; }
         
+        /* Home Page */
         .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: center; gap: 2.5rem; padding: 4rem 2rem; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
         .hero p { font-size: 1.3rem; color: #ccc; margin-bottom: 2rem; }
-        .hero-image { max-width: 420px; width: 100%; border-radius: 20px; border: 3px solid #ff6600; box-shadow: 0 0 25px rgba(255,102,0,0.5); }
+        .hero-image { max-width: 420px; width: 100%;  }
         
+        /* Forms */
         .form-group { margin-bottom: 1.5rem; }
         .form-group input { width: 100%; padding: 1rem; background: #1a1a1a; border: 1px solid #444; border-radius: 5px; color: #fff; font-size: 1rem; }
+        .error { color: #ff6600; font-size: 0.85rem; display: none; margin-top: 0.5rem; }
         
+        /* BMI Calculator */
         .result-box { margin-top: 2rem; padding: 2rem; background: #1a1a1a; border-radius: 10px; text-align: center; }
         .result-value { font-size: 3rem; color: #ff6600; font-weight: bold; }
         
+        /* Nutrition Table */
         table { width: 100%; border-collapse: collapse; }
         th { background: #ff6600; padding: 1rem; text-align: left; }
         td { padding: 1rem; border-bottom: 1px solid #444; }
         
+        /* Programs Tabs */
         .tabs { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap; }
         .tab-btn { padding: 1rem 2rem; background: #2a2a2a; border: none; border-radius: 10px; color: #fff; cursor: pointer; font-weight: bold; }
         .tab-btn.active { background: #ff6600; }
-        
         .program-image { width: 100%; height: 150px; background: #1a1a1a; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.4rem; color: #ff6600; }
         .badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 5px; font-size: 0.85rem; font-weight: bold; margin-top: 0.5rem; }
         .badge-equipment { background: #ff6600; }
         .badge-bodyweight { background: #00cc66; }
         
+        /* Exercise Lists */
         .exercise-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
         .exercise-item { background: #1a1a1a; padding: 1rem; border-radius: 10px; display: flex; align-items: center; gap: 1rem; }
         .exercise-icon { width: 60px; height: 60px; background: #333; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #ff6600; flex-shrink: 0; }
-        
-        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 2rem; }
-
     </style>
 </head>
 <body>
+    <!-- NAVIGATION BAR -->
     <nav class="navbar">
         <div class="logo">
             <div class="logo-icon">HF</div>
@@ -71,37 +79,54 @@
             <button onclick="showPage('bmi')">BMI</button>
             <button onclick="showPage('nutrition')">Nutrition</button>
             <button onclick="showPage('cardio')">Cardio</button>
-            <div id="userSection"><button class="btn-primary" onclick="showPage('auth')">Login</button></div>
+            <div id="userSection">
+                <button class="btn-primary" onclick="showPage('auth')">Login</button>
+            </div>
         </div>
     </nav>
 
+    <!-- HOME PAGE -->
     <div id="home" class="page active">
         <div class="container">
             <div class="hero">
                 <div>
                     <h1>Transform Your <span>Body</span></h1>
                     <p>Your journey to fitness starts here.</p>
-                    <button class="btn btn-primary" onclick="showPage('programs')">Get Started</button>
+                    <p id="welcomeMessage" style="font-size: 1.5rem; color: #ff6600; margin-bottom: 1rem; display: none;"></p>
+                    <button class="btn-primary" onclick="showPage('programs')">Get Started</button>
                 </div>
                 <div style="display: flex; justify-content: center;">
-                    <img src="bodybuilder-hero.jpg" alt="Bodybuilder" class="hero-image">
+                    <img src="D:\FP PROJECT\Gemini_Generated_Image_q1ueguq1ueguq1ue.png" alt="Bodybuilder" class="hero-image">
                 </div>
-            </div>
-            <div class="grid">
-                <div class="card"><div class="icon">CP</div><h3>Custom Programs</h3><p>Tailored workout plans for every fitness level.</p></div>
-                <div class="card"><div class="icon">NG</div><h3>Nutrition Guide</h3><p>Complete nutrition information for healthy eating.</p></div>
-                <div class="card"><div class="icon">TP</div><h3>Track Progress</h3><p>Monitor your fitness journey with BMI calculator.</p></div>
             </div>
         </div>
     </div>
 
+    <!-- LOGIN/SIGNUP PAGE -->
     <div id="auth" class="page">
         <div style="max-width: 400px; margin: 4rem auto;" class="card">
             <h2 id="authTitle">Login</h2>
-            <div class="form-group hidden" id="nameGroup"><input type="text" id="name" placeholder="Full Name"></div>
-            <div class="form-group"><input type="email" id="email" placeholder="Email"></div>
-            <div class="form-group"><input type="password" id="password" placeholder="Password"></div>
-            <button class="btn btn-primary" style="width: 100%;" onclick="handleAuth()">Login</button>
+            
+            <div class="form-group hidden" id="nameGroup">
+                <input type="text" id="name" placeholder="Full Name">
+                <div class="error" id="nameError"></div>
+            </div>
+            
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email">
+                <div class="error" id="emailError"></div>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password">
+                <div class="error" id="passwordError"></div>
+                <small style="color: #ccc; font-size: 0.85rem; display: block; margin-top: 0.5rem;">
+                    Password must be at least 8 characters with one special character (!@#$%^&*)
+                </small>
+            </div>
+            
+            <button class="btn-primary" style="width: 100%;" onclick="handleAuth()">Login</button>
+            
             <p style="text-align: center; margin-top: 1rem; color: #ccc;">
                 <span id="authSwitchText">Need an account?</span>
                 <button style="color: #ff6600; background: none; border: none; cursor: pointer;" onclick="toggleAuthMode()">Sign Up</button>
@@ -109,13 +134,20 @@
         </div>
     </div>
 
+    <!-- BMI CALCULATOR PAGE -->
     <div id="bmi" class="page">
         <div class="container">
             <h2 class="section-title">BMI <span>Calculator</span></h2>
             <div style="max-width: 600px; margin: 0 auto;" class="card">
-                <div class="form-group"><label style="display: block; margin-bottom: 0.5rem;">Height (cm)</label><input type="number" id="height"></div>
-                <div class="form-group"><label style="display: block; margin-bottom: 0.5rem;">Weight (kg)</label><input type="number" id="weight"></div>
-                <button class="btn btn-primary" style="width: 100%;" onclick="calculateBMI()">Calculate BMI</button>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem;">Height (cm)</label>
+                    <input type="number" id="height">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem;">Weight (kg)</label>
+                    <input type="number" id="weight">
+                </div>
+                <button class="btn-primary" style="width: 100%;" onclick="calculateBMI()">Calculate BMI</button>
                 <div id="bmiResult" class="result-box hidden">
                     <div class="result-value" id="bmiValue"></div>
                     <p style="font-size: 1.3rem; margin-top: 1rem;">Category: <span id="bmiCategory"></span></p>
@@ -124,12 +156,21 @@
         </div>
     </div>
 
+    <!-- NUTRITION PAGE -->
     <div id="nutrition" class="page">
         <div class="container">
             <h2 class="section-title">Nutrition <span>Chart</span></h2>
             <div class="card">
                 <table>
-                    <thead><tr><th>Food</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fats</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Food</th>
+                            <th>Calories</th>
+                            <th>Protein</th>
+                            <th>Carbs</th>
+                            <th>Fats</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         <tr><td>Chicken Breast</td><td style="color: #ff6600;">165</td><td>31g</td><td>0g</td><td>3.6g</td></tr>
                         <tr><td>Brown Rice</td><td style="color: #ff6600;">215</td><td>5g</td><td>45g</td><td>1.8g</td></tr>
@@ -143,156 +184,741 @@
         </div>
     </div>
 
+    <!-- PROGRAMS PAGE -->
     <div id="programs" class="page">
         <div class="container">
             <h2 class="section-title">Fitness <span>Programs</span></h2>
+            
+            <!-- Tabs -->
             <div class="tabs">
                 <button class="tab-btn active" onclick="switchTab(event,'equipment')">Equipment Based</button>
                 <button class="tab-btn" onclick="switchTab(event,'bodyweight')">Bodyweight</button>
                 <button class="tab-btn" onclick="switchTab(event,'bodyparts')">Body Parts</button>
             </div>
+            
+            <!-- Equipment Tab -->
             <div id="equipmentTab">
                 <div class="grid">
-                    <div class="card"><div class="program-image">Dumbbell Press</div><h3>Dumbbell Press</h3><p>Muscle: Chest</p><p>Level: Intermediate</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Barbell Squat</div><h3>Barbell Squat</h3><p>Muscle: Legs</p><p>Level: Advanced</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Cable Rows</div><h3>Cable Rows</h3><p>Muscle: Back</p><p>Level: Intermediate</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Leg Press</div><h3>Leg Press</h3><p>Muscle: Legs</p><p>Level: Beginner</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Lat Pulldown</div><h3>Lat Pulldown</h3><p>Muscle: Back</p><p>Level: Beginner</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Shoulder Press</div><h3>Shoulder Press</h3><p>Muscle: Shoulders</p><p>Level: Intermediate</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Bicep Curls</div><h3>Bicep Curls</h3><p>Muscle: Arms</p><p>Level: Beginner</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Tricep Extensions</div><h3>Tricep Extensions</h3><p>Muscle: Arms</p><p>Level: Beginner</p><span class="badge badge-equipment">Equipment</span></div>
-                    <div class="card"><div class="program-image">Leg Curls</div><h3>Leg Curls</h3><p>Muscle: Legs</p><p>Level: Beginner</p><span class="badge badge-equipment">Equipment</span></div>
+                    <div class="card">
+                        <img src="D:\FP PROJECT\dumbell press.jpeg" alt="press" class="program-image" style="object-fit: cover;">Dumbbell Press</img>
+                        <h3>Dumbbell Press</h3>
+                        <p>Muscle: Chest</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                        <img src="D:\FP PROJECT\barbell squat.jpeg" alt="squat" class="program-image" style="object-fit: cover;">Barbell Squat</img>
+                        <h3>Barbell Squat</h3>
+                        <p>Muscle: Legs</p>
+                        <p>Level: Advanced</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Cable Rows</div>
+                        <h3>Cable Rows</h3>
+                        <p>Muscle: Back</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                     <img src="D:\FP PROJECT\leg press.jpeg" alt="press" class="program-image" style="object-fit: cover;">Leg Press</img>
+                        <h3>Leg Press</h3>
+                        <p>Muscle: Legs</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                   <img src="D:\FP PROJECT\latnew.jpeg" alt="pulldown" class="program-image"  style="object-fit: cover;">Lat Pulldown</img>
+                        <h3>Lat Pulldown</h3>
+                        <p>Muscle: Back</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                            <img src= alt="press" class="program-image" style="object-fit: cover;">Shoulder Press</img>
+                        <h3>Shoulder Press</h3>
+                        <p>Muscle: Shoulders</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                       <img src="D:\FP PROJECT\curl bicep.jpeg" alt="curl" class="program-image" style="object-fit: cover;">Bicep Curls</img>
+                        <h3>Bicep Curls</h3>
+                        <p>Muscle: Arms</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                     <img src= alt="extension" class="program-image" style="object-fit: cover;">Tricep Extensions</img>
+                        <h3>Tricep Extensions</h3>
+                        <p>Muscle: Arms</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Leg Curls</div>
+                        <h3>Leg Curls</h3>
+                        <p>Muscle: Legs</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-equipment">Equipment</span>
+                    </div>
                 </div>
             </div>
+            
+            <!-- Bodyweight Tab -->
             <div id="bodyweightTab" class="hidden">
                 <div class="grid">
-                    <div class="card"><div class="program-image">Push-ups</div><h3>Push-ups</h3><p>Muscle: Chest</p><p>Level: Beginner</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Pull-ups</div><h3>Pull-ups</h3><p>Muscle: Back</p><p>Level: Advanced</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Squats</div><h3>Bodyweight Squats</h3><p>Muscle: Legs</p><p>Level: Beginner</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Planks</div><h3>Planks</h3><p>Muscle: Core</p><p>Level: Beginner</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Mountain Climbers</div><h3>Mountain Climbers</h3><p>Muscle: Core</p><p>Level: Intermediate</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Dips</div><h3>Dips</h3><p>Muscle: Triceps</p><p>Level: Intermediate</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Lunges</div><h3>Lunges</h3><p>Muscle: Legs</p><p>Level: Beginner</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Burpees</div><h3>Burpees</h3><p>Muscle: Full Body</p><p>Level: Advanced</p><span class="badge badge-bodyweight">No Equipment</span></div>
-                    <div class="card"><div class="program-image">Leg Raises</div><h3>Leg Raises</h3><p>Muscle: Core</p><p>Level: Intermediate</p><span class="badge badge-bodyweight">No Equipment</span></div>
+                    <div class="card">
+                      <img src="D:\FP PROJECT\pushup.jpeg" alt="pushup" class="program-image" style="object-fit: cover;">Push-ups</img>
+                        <h3>Push-ups</h3>
+                        <p>Muscle: Chest</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Pull-ups</div>
+                        <h3>Pull-ups</h3>
+                        <p>Muscle: Back</p>
+                        <p>Level: Advanced</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Squats</div>
+                        <h3>Bodyweight Squats</h3>
+                        <p>Muscle: Legs</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Planks</div>
+                        <h3>Planks</h3>
+                        <p>Muscle: Core</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Mountain Climbers</div>
+                        <h3>Mountain Climbers</h3>
+                        <p>Muscle: Core</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Dips</div>
+                        <h3>Dips</h3>
+                        <p>Muscle: Triceps</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <div class="program-image">Lunges</div>
+                        <h3>Lunges</h3>
+                        <p>Muscle: Legs</p>
+                        <p>Level: Beginner</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                      <img src="D:\FP PROJECT\burpees.jpeg" alt="burpees" class="program-image" style="object-fit: cover;">
+Burpees</img>
+                        <h3>Burpees</h3>
+                        <p>Muscle: Full Body</p>
+                        <p>Level: Advanced</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
+                    <div class="card">
+                        <img src="D:\FP PROJECT\legraises.jpeg" alt="raises" class="program-image" style="object-fit: cover;">Leg Raises</img>
+                        <h3>Leg Raises</h3>
+                        <p>Muscle: Core</p>
+                        <p>Level: Intermediate</p>
+                        <span class="badge badge-bodyweight">No Equipment</span>
+                    </div>
                 </div>
             </div>
+            
+            <!-- Body Parts Tab -->
             <div id="bodypartsTab" class="hidden">
+                <!-- Chest -->
                 <div class="card" style="margin-bottom: 2rem;">
                     <h3 style="color: #ff6600; margin-bottom: 1.5rem;">Chest Workout</h3>
                     <div class="exercise-list">
-                        <div class="exercise-item"><div class="exercise-icon">BP</div><div><h4>Bench Press</h4><p>4 sets × 8 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">PU</div><div><h4>Push-ups</h4><p>3 sets × 15 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">IF</div><div><h4>Incline Flyes</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">DP</div><div><h4>Dumbbell Press</h4><p>4 sets × 10 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">CO</div><div><h4>Cable Crossover</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">DI</div><div><h4>Chest Dips</h4><p>3 sets × 10 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">PP</div><div><h4>Pec Deck</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">BP</div>
+                            <div>
+                                <h4>Bench Press</h4>
+                                <p>4 sets × 8 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">PU</div>
+                            <div>
+                                <h4>Push-ups</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">IF</div>
+                            <div>
+                                <h4>Incline Flyes</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">DP</div>
+                            <div>
+                                <h4>Dumbbell Press</h4>
+                                <p>4 sets × 10 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">CO</div>
+                            <div>
+                                <h4>Cable Crossover</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">DI</div>
+                            <div>
+                                <h4>Chest Dips</h4>
+                                <p>3 sets × 10 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">PP</div>
+                            <div>
+                                <h4>Pec Deck</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
+                <!-- Back -->
                 <div class="card" style="margin-bottom: 2rem;">
                     <h3 style="color: #ff6600; margin-bottom: 1.5rem;">Back Workout</h3>
                     <div class="exercise-list">
-                        <div class="exercise-item"><div class="exercise-icon">DL</div><div><h4>Deadlift</h4><p>4 sets × 6 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">PU</div><div><h4>Pull-ups</h4><p>3 sets × 8 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">BR</div><div><h4>Barbell Rows</h4><p>4 sets × 10 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LP</div><div><h4>Lat Pulldown</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">CR</div><div><h4>Cable Rows</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">FS</div><div><h4>Face Pulls</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">TY</div><div><h4>T-Bar Rows</h4><p>4 sets × 8 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">DL</div>
+                            <div>
+                                <h4>Deadlift</h4>
+                                <p>4 sets × 6 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">PU</div>
+                            <div>
+                                <h4>Pull-ups</h4>
+                                <p>3 sets × 8 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">BR</div>
+                            <div>
+                                <h4>Barbell Rows</h4>
+                                <p>4 sets × 10 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LP</div>
+                            <div>
+                                <h4>Lat Pulldown</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">CR</div>
+                            <div>
+                                <h4>Cable Rows</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">FS</div>
+                            <div>
+                                <h4>Face Pulls</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">TY</div>
+                            <div>
+                                <h4>T-Bar Rows</h4>
+                                <p>4 sets × 8 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="card">
+                
+                <!-- Legs -->
+                <div class="card" style="margin-bottom: 2rem;">
                     <h3 style="color: #ff6600; margin-bottom: 1.5rem;">Legs Workout</h3>
                     <div class="exercise-list">
-                        <div class="exercise-item"><div class="exercise-icon">SQ</div><div><h4>Squats</h4><p>4 sets × 8 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LG</div><div><h4>Lunges</h4><p>3 sets × 12 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LP</div><div><h4>Leg Press</h4><p>4 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LC</div><div><h4>Leg Curls</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LE</div><div><h4>Leg Extensions</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">CR</div><div><h4>Calf Raises</h4><p>4 sets × 20 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">RD</div><div><h4>Romanian Deadlift</h4><p>3 sets × 10 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">SQ</div>
+                            <div>
+                                <h4>Squats</h4>
+                                <p>4 sets × 8 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LG</div>
+                            <div>
+                                <h4>Lunges</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LP</div>
+                            <div>
+                                <h4>Leg Press</h4>
+                                <p>4 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LC</div>
+                            <div>
+                                <h4>Leg Curls</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LE</div>
+                            <div>
+                                <h4>Leg Extensions</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">CR</div>
+                            <div>
+                                <h4>Calf Raises</h4>
+                                <p>4 sets × 20 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">RD</div>
+                            <div>
+                                <h4>Romanian Deadlift</h4>
+                                <p>3 sets × 10 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
+                <!-- Arms -->
                 <div class="card" style="margin-bottom: 2rem;">
                     <h3 style="color: #ff6600; margin-bottom: 1.5rem;">Arms Workout</h3>
                     <div class="exercise-list">
-                        <div class="exercise-item"><div class="exercise-icon">BC</div><div><h4>Barbell Curls</h4><p>4 sets × 10 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">TD</div><div><h4>Tricep Dips</h4><p>3 sets × 12 reps</p><span class="badge badge-bodyweight">Bodyweight</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">HC</div><div><h4>Hammer Curls</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">TE</div><div><h4>Tricep Extensions</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">CC</div><div><h4>Concentration Curls</h4><p>3 sets × 10 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">BC</div>
+                            <div>
+                                <h4>Barbell Curls</h4>
+                                <p>4 sets × 10 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">TD</div>
+                            <div>
+                                <h4>Tricep Dips</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-bodyweight">Bodyweight</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">HC</div>
+                            <div>
+                                <h4>Hammer Curls</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">TE</div>
+                            <div>
+                                <h4>Tricep Extensions</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">CC</div>
+                            <div>
+                                <h4>Concentration Curls</h4>
+                                <p>3 sets × 10 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
+                <!-- Shoulders -->
                 <div class="card">
                     <h3 style="color: #ff6600; margin-bottom: 1.5rem;">Shoulders Workout</h3>
                     <div class="exercise-list">
-                        <div class="exercise-item"><div class="exercise-icon">OP</div><div><h4>Overhead Press</h4><p>4 sets × 8 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">LR</div><div><h4>Lateral Raises</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">FR</div><div><h4>Front Raises</h4><p>3 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">RD</div><div><h4>Rear Delt Flyes</h4><p>3 sets × 15 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
-                        <div class="exercise-item"><div class="exercise-icon">SH</div><div><h4>Shrugs</h4><p>4 sets × 12 reps</p><span class="badge badge-equipment">Equipment</span></div></div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">OP</div>
+                            <div>
+                                <h4>Overhead Press</h4>
+                                <p>4 sets × 8 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">LR</div>
+                            <div>
+                                <h4>Lateral Raises</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">FR</div>
+                            <div>
+                                <h4>Front Raises</h4>
+                                <p>3 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">RD</div>
+                            <div>
+                                <h4>Rear Delt Flyes</h4>
+                                <p>3 sets × 15 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-icon">SH</div>
+                            <div>
+                                <h4>Shrugs</h4>
+                                <p>4 sets × 12 reps</p>
+                                <span class="badge badge-equipment">Equipment</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- CARDIO PAGE -->
     <div id="cardio" class="page">
         <div class="container">
             <h2 class="section-title">Basic <span>Cardio</span></h2>
             <div class="grid">
-                <div class="card"><div class="program-image">Running</div><h3>Running</h3><p>Duration: 20–30 min</p><p>Intensity: Moderate</p><p style="color: #ff6600;">Burns about 300 cal</p></div>
-                <div class="card"><div class="program-image">Jump Rope</div><h3>Jump Rope</h3><p>Duration: 15–20 min</p><p>Intensity: High</p><p style="color: #ff6600;">Burns about 250 cal</p></div>
-                <div class="card"><div class="program-image">Cycling</div><h3>Cycling</h3><p>Duration: 30–45 min</p><p>Intensity: Moderate</p><p style="color: #ff6600;">Burns about 350 cal</p></div>
-                <div class="card"><div class="program-image">Burpees</div><h3>Burpees</h3><p>Duration: 10–15 min</p><p>Intensity: High</p><p style="color: #ff6600;">Burns about 200 cal</p></div>
+                <div class="card">
+                    <div class="program-image">Running</div>
+                    <h3>Running</h3>
+                    <p>Duration: 20–30 min</p>
+                    <p>Intensity: Moderate</p>
+                    <p style="color: #ff6600;">Burns about 300 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Jump Rope</div>
+                    <h3>Jump Rope</h3>
+                    <p>Duration: 15–20 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 250 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Cycling</div>
+                    <h3>Cycling</h3>
+                    <p>Duration: 30–45 min</p>
+                    <p>Intensity: Moderate</p>
+                    <p style="color: #ff6600;">Burns about 350 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Burpees</div>
+                    <h3>Burpees</h3>
+                    <p>Duration: 10–15 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 200 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Swimming</div>
+                    <h3>Swimming</h3>
+                    <p>Duration: 30–40 min</p>
+                    <p>Intensity: Moderate</p>
+                    <p style="color: #ff6600;">Burns about 400 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Rowing</div>
+                    <h3>Rowing</h3>
+                    <p>Duration: 20–30 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 320 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Stair Climbing</div>
+                    <h3>Stair Climbing</h3>
+                    <p>Duration: 15–25 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 280 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Elliptical</div>
+                    <h3>Elliptical</h3>
+                    <p>Duration: 25–35 min</p>
+                    <p>Intensity: Moderate</p>
+                    <p style="color: #ff6600;">Burns about 300 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">High Knees</div>
+                    <h3>High Knees</h3>
+                    <p>Duration: 10–15 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 180 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Box Jumps</div>
+                    <h3>Box Jumps</h3>
+                    <p>Duration: 10–15 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 220 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Dancing</div>
+                    <h3>Dancing</h3>
+                    <p>Duration: 30–45 min</p>
+                    <p>Intensity: Moderate</p>
+                    <p style="color: #ff6600;">Burns about 250 cal</p>
+                </div>
+                <div class="card">
+                    <div class="program-image">Kickboxing</div>
+                    <h3>Kickboxing</h3>
+                    <p>Duration: 20–30 min</p>
+                    <p>Intensity: High</p>
+                    <p style="color: #ff6600;">Burns about 350 cal</p>
+                </div>
             </div>
         </div>
     </div>
 
-
-
+    <!-- JAVASCRIPT CODE -->
     <script>
-        let user = null, authMode = 'login';
+        // Global Variables - Store user info and mode
+        let user = null;
+        let authMode = 'login';
 
-        const showPage = p => {
-            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-            document.getElementById(p).classList.add('active');
-        };
+        // FUNCTION 1: Show Different Pages
+        function showPage(pageName) {
+            // Hide all pages first
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => page.classList.remove('active'));
+            
+            // Show the requested page
+            document.getElementById(pageName).classList.add('active');
+        }
 
-        const toggleAuthMode = () => {
-            authMode = authMode === 'login' ? 'signup' : 'login';
-            document.getElementById('nameGroup').classList.toggle('hidden');
-            document.getElementById('authTitle').textContent = authMode === 'login' ? 'Login' : 'Create Account';
-            document.getElementById('authSwitchText').textContent = authMode === 'login' ? 'Need an account?' : 'Already have an account?';
-        };
+        // FUNCTION 2: Switch between Login and Signup
+        function toggleAuthMode() {
+            // Switch mode
+            if (authMode === 'login') {
+                authMode = 'signup';
+            } else {
+                authMode = 'login';
+            }
+            
+            // Update form based on mode
+            const nameField = document.getElementById('nameGroup');
+            const title = document.getElementById('authTitle');
+            const switchText = document.getElementById('authSwitchText');
+            
+            if (authMode === 'signup') {
+                nameField.classList.remove('hidden');
+                title.textContent = 'Create Account';
+                switchText.textContent = 'Already have an account?';
+            } else {
+                nameField.classList.add('hidden');
+                title.textContent = 'Login';
+                switchText.textContent = 'Need an account?';
+            }
+            
+            clearErrors();
+        }
 
-        const handleAuth = () => {
-            const e = document.getElementById('email').value;
-            if (!e) return alert('Please enter email');
-            user = { name: authMode === 'signup' ? document.getElementById('name').value : 'User', email: e };
-            document.getElementById('userSection').innerHTML = `<span style="color: #ff6600;">Hi, ${user.name}</span> <button class="btn btn-primary" onclick="user=null;location.reload()">Logout</button>`;
+        // FUNCTION 3: Clear all error messages
+        function clearErrors() {
+            document.getElementById('nameError').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('passwordError').style.display = 'none';
+        }
+
+        // FUNCTION 4: Check if email is valid
+        function validateEmail(email) {
+            // Email must have @ and a dot after @
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        // FUNCTION 5: Check if password is valid
+        function validatePassword(password) {
+            // Password must have special character
+            const hasSpecialChar = /[!@#$%^&*]/.test(password);
+            // Password must be 8+ characters
+            const isLongEnough = password.length >= 8;
+            
+            return hasSpecialChar && isLongEnough;
+        }
+
+        // FUNCTION 6: Handle Login/Signup
+        function handleAuth() {
+            clearErrors();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            let isValid = true;
+
+            // Check name (only for signup)
+            if (authMode === 'signup' && !name.trim()) {
+                document.getElementById('nameError').textContent = 'Please enter your full name';
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Check email
+            if (!email.trim()) {
+                document.getElementById('emailError').textContent = 'Please enter your email';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Check password
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Please enter your password';
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            } else if (!validatePassword(password)) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 8 characters with one special character (!@#$%^&*)';
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            }
+
+            // If validation fails, stop here
+            if (!isValid) return;
+
+            // Login successful - save user info
+            if (authMode === 'signup') {
+                user = { name: name, email: email };
+            } else {
+                // For login, use email username as name
+                user = { name: email.split('@')[0], email: email };
+            }
+            
+            // Update navbar to show user
+            document.getElementById('userSection').innerHTML = 
+                '<span style="color: #ff6600;">Hi, ' + user.name + '</span> ' +
+                '<button class="btn-primary" onclick="logout()">Logout</button>';
+            
+            // Show welcome message on home page
+            document.getElementById('welcomeMessage').textContent = 'Welcome back, ' + user.name + '!';
+            document.getElementById('welcomeMessage').style.display = 'block';
+            
+            // Go to home page
             showPage('home');
-        };
+        }
 
-        const calculateBMI = () => {
-            const h = parseFloat(document.getElementById('height').value) / 100;
-            const w = parseFloat(document.getElementById('weight').value);
-            if (!h || !w) return alert('Please enter height and weight');
-            const bmi = (w / (h * h)).toFixed(1);
-            const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obese';
+        // FUNCTION 7: Logout
+        function logout() {
+            user = null;
+            
+            // Reset navbar
+            document.getElementById('userSection').innerHTML = 
+                '<button class="btn-primary" onclick="showPage(\'auth\')">Login</button>';
+            
+            // Hide welcome message
+            document.getElementById('welcomeMessage').style.display = 'none';
+            
+            // Clear form fields
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('name').value = '';
+            
+            clearErrors();
+        }
+
+        // FUNCTION 8: Calculate BMI
+        function calculateBMI() {
+            // Get height in meters
+            const heightCm = parseFloat(document.getElementById('height').value);
+            const heightM = heightCm / 100;
+            
+            // Get weight in kg
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            // Check if values are entered
+            if (!heightM || !weight) {
+                alert('Please enter height and weight');
+                return;
+            }
+            
+            // Calculate BMI: weight / (height * height)
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            
+            // Determine category
+            let category;
+            if (bmi < 18.5) {
+                category = 'Underweight';
+            } else if (bmi < 25) {
+                category = 'Normal';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+            } else {
+                category = 'Obese';
+            }
+            
+            // Show result
             document.getElementById('bmiValue').textContent = bmi;
-            document.getElementById('bmiCategory').textContent = cat;
+            document.getElementById('bmiCategory').textContent = category;
             document.getElementById('bmiResult').classList.remove('hidden');
-        };
+        }
 
-        const switchTab = (e, t) => {
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            e.target.classList.add('active');
-            ['equipment', 'bodyweight', 'bodyparts'].forEach(id => document.getElementById(id + 'Tab').classList.add('hidden'));
-            document.getElementById(t + 'Tab').classList.remove('hidden');
-        };
-
+        // FUNCTION 9: Switch Program Tabs
+        function switchTab(event, tabName) {
+            // Remove active class from all tabs
+            const allTabs = document.querySelectorAll('.tab-btn');
+            allTabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Hide all tab contents
+            document.getElementById('equipmentTab').classList.add('hidden');
+            document.getElementById('bodyweightTab').classList.add('hidden');
+            document.getElementById('bodypartsTab').classList.add('hidden');
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+        }
     </script>
 </body>
 </html>
